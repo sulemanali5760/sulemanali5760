@@ -4,9 +4,9 @@ M.Sc. student in Electrical Engineering and Information Technology at Otto von G
 
 I build reusable automation software, and I commission the machines it runs on. Frameworks and standard blocks on the PLC, and tools on the PC that read, test and connect it. Before my Master's I spent a year commissioning automation systems for packaging, food and manufacturing plants: adapting PLC programs, integrating HMI/SCADA over PROFINET and OPC UA, and getting stopped lines running again.
 
-How I build: every repo has tests that run in CI, a README that states its limits, and numbers traced to a measurement or a standard.
+How I build: the projects below have automated tests, a README that states their limits, and numbers traced to a measurement, a calculation or a standard. The Python tests run in CI; the TwinCAT unit tests run on a local TwinCAT runtime, because GitHub cannot run TwinCAT.
 
-*Kurz auf Deutsch:* Ich entwickle wiederverwendbare Automatisierungssoftware (SPS-Frameworks und Standardbausteine, Testwerkzeuge, OPC-UA- und Verwaltungsschalen-Anbindung) und nehme die Anlagen in Betrieb, auf denen sie läuft. Jedes Repository hat automatische Tests, benennt seine Grenzen und belegt seine Zahlen.
+*Kurz auf Deutsch:* Ich entwickle wiederverwendbare Automatisierungssoftware (SPS-Frameworks und Standardbausteine, Testwerkzeuge, OPC-UA- und Verwaltungsschalen-Anbindung) und nehme die Anlagen in Betrieb, auf denen sie läuft. Die Projekte unten haben automatische Tests (Python in der CI, TwinCAT auf einer lokalen Laufzeit), benennen ihre Grenzen und belegen ihre Zahlen.
 
 - **PLC:** Siemens S7-1200 / S7-1500 (TIA Portal), Beckhoff TwinCAT 3, IEC 61131-3 (LAD, FBD, ST/SCL)
 - **Integration:** OPC UA (information models, security), Asset Administration Shell (IDTA submodels, Eclipse BaSyx), PROFINET, MQTT, Beckhoff ADS
@@ -32,7 +32,7 @@ Complete applications, commissioned in simulation.
 
 | Project | What it does |
 |---|---|
-| [iiot-maintenance-agent](https://github.com/sulemanali5760/iiot-maintenance-agent) | Shop floor to maintenance in one chain: simulated IO-Link sensors over OPC UA, bridged to MQTT (TLS-ready for cloud brokers), stored in SQLite, checked against limits and a linear trend; on an alarm it writes a maintenance notification with the matching manual sections cited (BM25 retrieval, optional LLM) and posts it to an ERP endpoint mock |
+| [iiot-maintenance-agent](https://github.com/sulemanali5760/iiot-maintenance-agent) | Condition monitoring on the machine PC: reads an OPC UA server or MQTT broker, tags chosen in a local web interface, readings in SQLite, checked against limits and trends; an alarm writes a maintenance notification that cites the matching manual sections. [Live dashboard](https://sulemanali5760.github.io/iiot-maintenance-agent/), updated by a scheduled job from a public OPC UA test server (simulated robot values) |
 | [heating-plant-aas](https://github.com/sulemanali5760/heating-plant-aas) | A commissioned S7-1500 heating plant as an Industrie 4.0 component: Python model checked sample by sample against the PLCSIM trace, controller robustness analysis (stability margins, valve actuator, sensor noise), secured OPC UA server with a typed model, Asset Administration Shell from official IDTA templates, AAS REST API |
 | [twincat3-hrl-rbg-library](https://github.com/sulemanali5760/twincat3-hrl-rbg-library) | TwinCAT 3 control library for a pallet high-bay warehouse: stacker crane on simulated or NC axes (Tc2_MC2), JSON plant configuration, MFR telegram interface over TCP, teach-in, diagnostics, safety interface, TwinCAT HMI; 59 TcUnit tests on the soft-PLC |
 | [amr-station-handshake](https://github.com/sulemanali5760/amr-station-handshake) | A mobile robot hands a load to a PLC-controlled conveyor station: ROS 2 action on the robot side, OPC UA signal handshake with per-phase timeouts on the PLC side |
